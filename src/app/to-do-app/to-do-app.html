@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <div class="app-card mx-auto">
+
+            <div class="text-center mb-4">
+                <h1 class="app-title">TaskFlow</h1>
+                <p class="text-secondary">Organize your day beautifully</p>
+            </div>
+
+            <!-- Create Task -->
+
+            <div class="card task-form-card mb-4">
+                <div class="card-body">
+                    <h5 class="mb-3">Create New Task</h5>
+
+                    <input type="text" [(ngModel)]="taskname" name="taskname" class="form-control custom-input mb-3"
+                        placeholder="Enter task title">
+
+                    <textarea class="form-control custom-input mb-3" rows="3" placeholder="Task description"></textarea>
+
+                    <button (click)="createTask()" class="btn btn-create w-100">
+                        Create Task
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+
+            <div class="d-flex flex-wrap gap-2 mb-4">
+
+                <button class="btn filter-btn active-filter">
+                    All
+                </button>
+
+                <button class="btn filter-btn">
+                    Pending
+                </button>
+
+                <button class="btn filter-btn">
+                    Completed
+                </button>
+
+                <button class="btn filter-btn">
+                    On Hold
+                </button>
+
+            </div>
+
+            <!-- Tasks -->
+
+            <div class="task-list">
+
+                @for( item of tasklist(); track $index){
+
+
+                <!-- Pending -->
+                <div class="task-card">
+                    <div>
+                        <h5>{{item.taskname}}</h5>
+                        <p class="mb-0 text-secondary">
+                            Finish dashboard design and responsiveness.
+                        </p>
+                    </div>
+
+                    <span class="badge status-pending">
+                        {{item.taskstatus}} </span>
+                </div>
+
+                }
+                <!-- Completed -->
+
+                <div class="task-card">
+                    <div>
+                        <h5>Submit Assignment</h5>
+                        <p class="mb-0 text-secondary">
+                            Database assignment uploaded successfully.
+                        </p>
+                    </div>
+
+                    <span class="badge status-completed">
+                        Completed
+                    </span>
+                </div>
+
+                <!-- On Hold -->
+
+                <div class="task-card">
+                    <div>
+                        <h5>Learn Angular Signals</h5>
+                        <p class="mb-0 text-secondary">
+                            Continue after semester exams.
+                        </p>
+                    </div>
+
+                    <span class="badge status-hold">
+                        On Hold
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
